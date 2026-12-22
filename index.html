@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<!--
+  HƯỚNG DẪN THAY LINK (30 GIÂY)
+  Mở tệp bằng Notepad hoặc VS Code, bấm Ctrl+H, thay tất cả từng cụm sau:
+
+    1. FORM_ONBOARDING_URL    ĐÃ THAY bằng link Google Form thật (22/12/2026), không cần làm lại
+    2. ZALO_URL               ĐÃ GẮN XONG link Zalo và nhóm Zalo thật (22/12/2026), không cần làm lại
+    3. LINK_VIDEO_BDS         video mẫu Bất động sản (Kinetic Short)
+    4. LINK_VIDEO_NHAKHOA     video mẫu Nha khoa / Spa (B-roll Motion)
+    5. LINK_VIDEO_TAICHINH    video mẫu Tài chính / Kinh doanh (Editorial Paper)
+    6. LINK_VIDEO_DAOTAO      video mẫu Đào tạo / Chuyên gia (Adaptive DNA)
+
+  Chưa có video nào thì cứ để nguyên mục 3-6: ô đó tự hiện "Sắp có video" và không bấm được.
+  Dùng thêm Telegram: tìm chữ TELEGRAM ở cuối tệp.
+  Muốn phát video ngay trong trang: xem ghi chú NHÚNG VIDEO ở phần video mẫu.
+-->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xưởng Video Ngắn: video đều mỗi tuần cho thương hiệu của anh/chị</title>
+<meta name="description" content="Dịch vụ làm video ngắn trọn gói: viết kịch bản, dựng hình, lồng giọng của chính anh/chị. Anh/chị chỉ cần duyệt kịch bản, khoảng 5 phút mỗi tuần.">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Xưởng Video Ngắn">
+<meta property="og:description" content="Anh/chị duyệt kịch bản khoảng 5 phút mỗi tuần. Phần viết, dựng và lồng giọng để bên em lo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&amp;family=Lora:wght@400;700&amp;display=swap">
+<style>
+  :root {
+    --navy: #0F172A;
+    --teal: #0D9488;
+    --teal-dark: #0F766E;
+    --teal-soft: #E6F5F3;
+    --text: #334155;
+    --line: #DCE3EC;
+    --bg-soft: #F6F8FB;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Be Vietnam Pro", Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--text);
+    background: #fff;
+  }
+  h1, h2, h3, p, ol, ul { margin: 0; }
+  h1, h2, h3 { color: var(--navy); line-height: 1.22; text-wrap: balance; }
+  h1 { font-size: clamp(2.05rem, 5.4vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); font-weight: 800; letter-spacing: -.015em; }
+  h3 { font-size: 1.2rem; font-weight: 700; }
+  a { color: var(--teal-dark); }
+  a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+  section { padding: clamp(3.25rem, 8vw, 5.5rem) 0; }
+  .soft { background: var(--bg-soft); }
+  .lead { margin-top: .85rem; max-width: 40rem; }
+
+  .btn {
+    display: inline-block;
+    padding: .8rem 1.5rem;
+    border: 2px solid var(--teal);
+    border-radius: 10px;
+    background: var(--teal);
+    color: #fff;
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
+  .btn.ghost { background: transparent; border-color: #B8C4D3; color: var(--navy); }
+  .btn.ghost:hover { border-color: var(--navy); }
+
+  /* Đầu trang */
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; }
+  .brand { font-weight: 800; font-size: 1.12rem; color: var(--navy); text-decoration: none; }
+  nav { display: flex; gap: 1.6rem; }
+  nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: 1rem; }
+  nav a:hover { color: var(--teal-dark); }
+
+  /* 1. Hero */
+  .hero { padding-top: clamp(2rem, 5vw, 3.75rem); }
+  .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3.5rem; align-items: center; }
+  .hero .lead { font-size: 1.16rem; margin-top: 1.25rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
+  .demo { background: var(--navy); border-radius: 22px; padding: 1.5rem; color: #CBD5E1; font-size: .98rem; }
+  .demo-title { color: #fff; font-weight: 700; }
+  .bubble { background: #1E293B; border-radius: 14px; padding: .9rem 1.05rem; margin-top: .9rem; }
+  .bubble b { color: #fff; }
+  .bubble.me { background: var(--teal-dark); color: #fff; width: fit-content; margin-left: auto; font-weight: 700; }
+  .demo-note { margin-top: 1rem; font-size: .875rem; color: #94A3B8; }
+
+  /* 2. Video mẫu */
+  .videos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.35rem; margin-top: 2.4rem; }
+  .videos h3 { margin-top: 1rem; font-size: 1.08rem; }
+  .videos p { font-size: .97rem; }
+  .frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    container-type: inline-size;
+    text-decoration: none;
+  }
+  .frame iframe, .frame video { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
+  .frame::after {
+    content: "Xem video";
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    transform: translateX(-50%);
+    padding: .35rem 1rem;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--navy);
+    font-size: .92rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, .22);
+  }
+  div.frame::after { content: none; }
+  /* Ô chưa thay link thì tự báo "Sắp có video" và không bấm được. */
+  .frame[href^="LINK_VIDEO_"] { pointer-events: none; }
+  .frame[href^="LINK_VIDEO_"]::after { content: "Sắp có video"; }
+
+  .poster { position: absolute; inset: 0; padding: 11cqw 9cqw; font-weight: 800; line-height: 1.12; }
+  .kinetic { background: var(--navy); color: #fff; font-size: 19cqw; letter-spacing: -.03em; }
+  .kinetic span { display: block; }
+  .kinetic .small { font-size: 10cqw; color: #94A3B8; letter-spacing: 0; margin-bottom: 4cqw; }
+  .kinetic .hit { background: #14B8A6; color: var(--navy); width: fit-content; padding: 1cqw 4cqw 2cqw; margin: 3cqw 0; transform: rotate(-3deg); }
+  .broll { background: #CDEBE7; color: var(--navy); }
+  .broll svg { position: absolute; left: 22%; top: 7%; width: 56%; }
+  .broll .caption { position: absolute; left: 9cqw; right: 9cqw; bottom: 20%; background: #fff; border-radius: 3cqw; padding: 5cqw; font-size: 9.5cqw; text-align: center; line-height: 1.25; }
+  .paper { background: #F3EDE0; color: #1C1917; font-family: Lora, "Times New Roman", serif; font-size: 15.5cqw; }
+  .paper .kicker { font-size: 6.6cqw; font-weight: 400; border-bottom: 1px solid #1C1917; padding-bottom: 3cqw; margin-bottom: 6cqw; }
+  .paper mark { background: linear-gradient(transparent 58%, #F6CF5B 58%); color: inherit; }
+  .paper .clip { background: #fff; margin-top: 9cqw; padding: 5cqw; font-size: 7.4cqw; font-weight: 400; line-height: 1.4; transform: rotate(2deg); box-shadow: 0 2px 8px rgba(28, 25, 23, .18); }
+  .dna { background: #fff; color: var(--navy); font-size: 12cqw; }
+  .dna .label { margin-top: 10cqw; font-size: 7.4cqw; font-weight: 700; color: var(--text); }
+  .dna svg { display: block; width: 100%; margin-top: 3cqw; }
+
+  /* 3. Quy trình */
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.4rem; counter-reset: step; }
+  .steps li { counter-increment: step; border-top: 3px solid var(--navy); padding-top: 1.15rem; }
+  .steps li::before { content: counter(step); display: block; font-size: 2.1rem; font-weight: 800; line-height: 1; color: var(--teal); margin-bottom: .7rem; }
+  .steps p { margin-top: .45rem; }
+  .time { display: inline-block; margin-top: .8rem; font-weight: 700; color: var(--teal-dark); }
+
+  /* 4. Bảng giá */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; margin-top: 2.9rem; }
+  .plan { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.8rem 1.6rem; }
+  .plan.popular { border: 2px solid var(--teal); }
+  .tag { position: absolute; top: -1rem; left: 1.5rem; background: var(--navy); color: #fff; font-size: .92rem; font-weight: 700; padding: .22rem .9rem; border-radius: 99px; }
+  .price { margin-top: .7rem; font-size: 2.1rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
+  .price small { display: block; font-size: 1rem; font-weight: 500; color: var(--text); }
+  .plan ul, .common ul { padding-left: 1.15rem; }
+  .plan ul { margin: 1.15rem 0 1.6rem; }
+  .plan li + li { margin-top: .5rem; }
+  li::marker { color: var(--teal); }
+  .plan .btn { margin-top: auto; }
+  .common { margin-top: 1.9rem; }
+  .common ul { margin-top: .6rem; display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 2.5rem; }
+
+  /* 5. Nguyên tắc và chân trang */
+  .rules { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 3rem; margin-top: 2.2rem; }
+  .rules li { border-left: 3px solid var(--teal); padding-left: 1.2rem; }
+  .rules p { margin-top: .3rem; }
+  footer { background: var(--navy); color: #CBD5E1; padding: clamp(3.25rem, 8vw, 5rem) 0 2.5rem; }
+  footer h2 { color: #fff; }
+  footer .btn.ghost { color: #fff; border-color: #64748B; }
+  footer .btn.ghost:hover { border-color: #fff; }
+  .copy { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid #1E293B; font-size: .95rem; color: #94A3B8; }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .videos { grid-template-columns: 1fr 1fr; }
+    .plans { grid-template-columns: 1fr; gap: 1.9rem; }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    nav { display: none; }
+    .rules, .common ul { grid-template-columns: 1fr; }
+    .videos { gap: 1.5rem .9rem; }
+    .actions .btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#dau-trang">Xưởng Video Ngắn</a>
+    <nav aria-label="Mục chính">
+      <a href="#video-mau">Video mẫu</a>
+      <a href="#quy-trinh">Quy trình</a>
+      <a href="#goi-dich-vu">Gói dịch vụ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="dau-trang">
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Kênh có video đều, anh/chị chỉ mất 5 phút mỗi tuần</h1>
+        <p class="lead">Bên em viết kịch bản, dựng hình và lồng giọng từ bản thu của chính anh/chị. Việc của anh/chị là đọc kịch bản và nhắn "OK".</p>
+        <div class="actions">
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfrftKGLY9D8jUvNUdRxN0iTUoagXOh4t-o2blswfC65kPhsQ/viewform">Đăng ký làm thử 01 video mẫu</a>
+          <a class="btn ghost" href="#video-mau">Xem 4 phong cách</a>
+        </div>
+      </div>
+      <div class="demo">
+        <p class="demo-title">Một lần duyệt trông như thế này</p>
+        <div class="bubble"><b>Kịch bản video số 3</b><br>"Niềng răng ở tuổi 35 có muộn không? Có ba điều nên hỏi bác sĩ trước khi quyết định..."</div>
+        <div class="bubble">Anh/chị xem giúp em. Ổn thì nhắn OK, cần chỉnh thì ghi chỗ muốn đổi ạ.</div>
+        <div class="bubble me">OK em</div>
+        <p class="demo-note">Hội thoại minh họa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. VIDEO MẪU -->
+  <!--
+    NHÚNG VIDEO: muốn phát ngay trong trang thì thay cả thẻ <a class="frame" ...>...</a> bằng:
+    <div class="frame"><iframe src="https://www.youtube.com/embed/MA_VIDEO" title="Video mẫu" loading="lazy" allowfullscreen></iframe></div>
+  -->
+  <section class="soft" id="video-mau">
+    <div class="wrap">
+      <h2>Bốn phong cách cho bốn nhóm ngành</h2>
+      <p class="lead">Mỗi ngành có một kiểu trình bày hợp với người xem của ngành đó. Anh/chị vẫn có thể chọn phong cách khác.</p>
+      <div class="videos">
+
+        <article>
+          <a class="frame" href="LINK_VIDEO_BDS" target="_blank" rel="noopener" aria-label="Video mẫu Bất động sản">
+            <span class="poster kinetic" aria-hidden="true"><span class="small">Xem nhà phố</span><span>Hỏi</span><span class="hit">3 câu</span><span>trước khi cọc</span></span>
+          </a>
+          <h3>Bất động sản</h3>
+          <p>Kinetic Short: chữ lớn, nhịp nhanh, bật theo từng ý.</p>
+        </article>
+
+        <article>
+          <a class="frame" href="LINK_VIDEO_NHAKHOA" target="_blank" rel="noopener" aria-label="Video mẫu Nha khoa và Spa">
+            <span class="poster broll" aria-hidden="true">
+              <svg viewBox="0 0 100 110"><path d="M50 22C39 12 14 12 12 38c-1 16 7 24 10 40 2 13 4 24 11 24 8 0 6-28 17-28s9 28 17 28c7 0 9-11 11-24 3-16 11-24 10-40C86 12 61 12 50 22Z" fill="#fff" stroke="#0F172A" stroke-width="3"/><path d="M26 34c2-7 8-9 14-8" fill="none" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/></svg>
+              <span class="caption">Niềng răng tuổi 35 có muộn?</span>
+            </span>
+          </a>
+          <h3>Nha khoa, Spa</h3>
+          <p>B-roll Motion: cảnh quay thật kết hợp đồ họa giải thích.</p>
+        </article>
+
+        <article>
+          <a class="frame" href="LINK_VIDEO_TAICHINH" target="_blank" rel="noopener" aria-label="Video mẫu Tài chính và Kinh doanh">
+            <span class="poster paper" aria-hidden="true"><span class="kicker" style="display:block">Chuyện tiền bạc</span>Bán chạy mà vẫn <mark>hết tiền mặt</mark><span class="clip" style="display:block">Lãi nằm ở hàng tồn và công nợ.</span></span>
+          </a>
+          <h3>Tài chính, Kinh doanh</h3>
+          <p>Editorial Paper: chất liệu báo giấy, điềm tĩnh, dễ tin.</p>
+        </article>
+
+        <article>
+          <a class="frame" href="LINK_VIDEO_DAOTAO" target="_blank" rel="noopener" aria-label="Video mẫu Đào tạo và Chuyên gia">
+            <span class="poster dna" aria-hidden="true">Cùng nhịp, khác nội dung
+              <span class="label" style="display:block">Video anh/chị thích</span>
+              <svg viewBox="0 0 100 20"><g fill="#94A3B8"><rect width="12" height="20" rx="2"/><rect x="15" width="26" height="20" rx="2"/><rect x="44" width="9" height="20" rx="2"/><rect x="56" width="18" height="20" rx="2"/><rect x="77" width="23" height="20" rx="2"/></g></svg>
+              <span class="label" style="display:block">Video của anh/chị</span>
+              <svg viewBox="0 0 100 20"><g fill="#0D9488"><rect width="13" height="20" rx="2"/><rect x="16" width="25" height="20" rx="2"/><rect x="44" width="10" height="20" rx="2"/><rect x="57" width="17" height="20" rx="2"/><rect x="77" width="23" height="20" rx="2"/></g></svg>
+            </span>
+          </a>
+          <h3>Đào tạo, Chuyên gia</h3>
+          <p>Adaptive DNA: học nhịp dựng từ video anh/chị thích.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. QUY TRÌNH -->
+  <section id="quy-trinh">
+    <div class="wrap">
+      <h2>Ba bước, phần việc của anh/chị rất ít</h2>
+      <ol class="steps">
+        <li>
+          <h3>Gửi hồ sơ</h3>
+          <p>Điền một biểu mẫu, kèm bản thu giọng 1-2 phút, vài ảnh chân dung và video anh/chị thích.</p>
+          <span class="time">Chỉ làm một lần</span>
+        </li>
+        <li>
+          <h3>Duyệt kịch bản</h3>
+          <p>Kịch bản được gửi để anh/chị đọc trên điện thoại. Ổn thì nhắn "OK", cần chỉnh thì ghi chú lại.</p>
+          <span class="time">Khoảng 5 phút mỗi tuần</span>
+        </li>
+        <li>
+          <h3>Nhận video</h3>
+          <p>Video hoàn chỉnh có giọng, phụ đề và màu thương hiệu nằm sẵn trong Google Drive của anh/chị.</p>
+          <span class="time">Tải về và đăng</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. GÓI DỊCH VỤ -->
+  <section class="soft" id="goi-dich-vu">
+    <div class="wrap">
+      <h2>Ba gói, giá ghi rõ</h2>
+      <p class="lead">Gói có khoảng giá sẽ được chốt một con số cụ thể trước khi anh/chị đặt cọc.</p>
+      <div class="plans">
+
+        <article class="plan">
+          <h3>Gói Làm Quen</h3>
+          <p class="price">4 triệu <small>gói 10 video (30 ngày)</small></p>
+          <ul>
+            <li>10 video</li>
+            <li>Hợp để thử cách làm việc và xem phản hồi của người xem</li>
+          </ul>
+          <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfrftKGLY9D8jUvNUdRxN0iTUoagXOh4t-o2blswfC65kPhsQ/viewform">Gửi yêu cầu</a>
+        </article>
+
+        <article class="plan popular">
+          <span class="tag">Phổ biến</span>
+          <h3>Gói Đều Tay</h3>
+          <p class="price">8-10 triệu <small>mỗi tháng</small></p>
+          <ul>
+            <li>20 video, khoảng 5 video mỗi tuần</li>
+            <li>Hợp với thương hiệu cần xuất hiện đều đặn</li>
+            <li>Quét chủ đề hot từ kênh đối thủ mỗi tuần (Radar ngành)</li>
+          </ul>
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfrftKGLY9D8jUvNUdRxN0iTUoagXOh4t-o2blswfC65kPhsQ/viewform">Gửi yêu cầu</a>
+        </article>
+
+        <article class="plan">
+          <h3>Gói VIP Adaptive DNA</h3>
+          <p class="price">12-15 triệu <small>mỗi tháng</small></p>
+          <ul>
+            <li>25 video mỗi tháng</li>
+            <li>Nhịp dựng riêng, học từ 2-3 video anh/chị chọn</li>
+            <li>Quét chủ đề hot từ kênh đối thủ mỗi tuần (Radar ngành)</li>
+          </ul>
+          <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfrftKGLY9D8jUvNUdRxN0iTUoagXOh4t-o2blswfC65kPhsQ/viewform">Gửi yêu cầu</a>
+        </article>
+
+      </div>
+      <div class="common">
+        <h3>Gói nào cũng có</h3>
+        <ul>
+          <li>Kịch bản viết riêng, gửi duyệt trước khi dựng</li>
+          <li>Giọng đọc làm từ bản thu của anh/chị</li>
+          <li>Phụ đề và màu sắc theo thương hiệu</li>
+          <li>Một lần sửa miễn phí cho mỗi video</li>
+          <li>Bàn giao trọn bộ Video + Ảnh bìa + Tiêu đề &amp; Mô tả sẵn đăng trên Drive riêng</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. NGUYÊN TẮC -->
+  <section>
+    <div class="wrap">
+      <h2>Bốn nguyên tắc hợp tác</h2>
+      <ul class="rules">
+        <li><h3>Cọc trước, làm sau</h3><p>Cọc 50% hoặc thanh toán 100% trước khi bắt đầu sản xuất.</p></li>
+        <li><h3>Duyệt kịch bản rồi mới dựng</h3><p>Video chỉ được dựng khi anh/chị đã nhắn "OK" cho kịch bản.</p></li>
+        <li><h3>Sửa miễn phí tối đa 1 lần mỗi video</h3><p>Anh/chị gom hết góp ý vào một lần để bên em sửa trọn vẹn.</p></li>
+        <li><h3>Học phong cách, không sao chép</h3><p>Bên em chỉ học nhịp dựng của video mẫu, không lấy lại hình ảnh, lời thoại hay nhạc. Giọng đọc, ảnh và video chỉ giao qua Google Drive riêng của anh/chị, không tự ý đăng lên bất kỳ kênh nào khác.</p></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Bắt đầu bằng một video thử</h2>
+    <p class="lead">Điền hồ sơ mất khoảng 5-10 phút. Còn câu hỏi thì anh/chị cứ nhắn Zalo trước.</p>
+    <div class="actions">
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfrftKGLY9D8jUvNUdRxN0iTUoagXOh4t-o2blswfC65kPhsQ/viewform">Đăng ký làm thử 01 video mẫu</a>
+      <a class="btn ghost" href="https://zaloapp.com/qr/p/fxbswrg9bwct?src=qr" target="_blank" rel="noopener">Nhắn Zalo</a>
+      <a class="btn ghost" href="https://zalo.me/g/lrg1ukwspgpih8r7jhku" target="_blank" rel="noopener">Vào nhóm Zalo xem mẫu</a>
+      <!-- TELEGRAM: muốn hiện nút này thì thay TELEGRAM_URL rồi xóa dấu chú thích ở hai đầu dòng dưới. -->
+      <!-- <a class="btn ghost" href="TELEGRAM_URL" target="_blank" rel="noopener">Nhắn Telegram</a> -->
+    </div>
+    <p class="copy">Xưởng Video Ngắn. Hình trong các khung video là minh họa phong cách.</p>
+  </div>
+</footer>
+
+</body>
+</html>
