@@ -1,402 +1,1740 @@
 <!DOCTYPE html>
-<!--
-  HƯỚNG DẪN THAY LINK (30 GIÂY)
-  Mở tệp bằng Notepad hoặc VS Code, bấm Ctrl+H, thay tất cả từng cụm sau:
-
-    1. FORM_ONBOARDING_URL    ĐÃ THAY bằng link Google Form thật (22/12/2026), không cần làm lại
-    2. ZALO_URL               ĐÃ GẮN XONG link Zalo và nhóm Zalo thật (22/12/2026), không cần làm lại
-    3. LINK_VIDEO_BDS         video mẫu Bất động sản (Kinetic Short)
-    4. LINK_VIDEO_NHAKHOA     video mẫu Nha khoa / Spa (B-roll Motion)
-    5. LINK_VIDEO_TAICHINH    video mẫu Tài chính / Kinh doanh (Editorial Paper)
-    6. LINK_VIDEO_DAOTAO      video mẫu Đào tạo / Chuyên gia (Adaptive DNA)
-
-  Chưa có video nào thì cứ để nguyên mục 3-6: ô đó tự hiện "Sắp có video" và không bấm được.
-  Dùng thêm Telegram: tìm chữ TELEGRAM ở cuối tệp.
-  Muốn phát video ngay trong trang: xem ghi chú NHÚNG VIDEO ở phần video mẫu.
--->
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trần Nguyên Production: video đều mỗi tuần cho thương hiệu của anh/chị</title>
-<meta name="description" content="Dịch vụ làm video trọn gói, cả video ngắn (9:16) và video dài (16:9): viết kịch bản, dựng hình, lồng giọng của chính anh/chị. Anh/chị chỉ cần duyệt kịch bản, khoảng 5 phút mỗi tuần.">
-<meta name="theme-color" content="#0F172A">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Trần Nguyên Production">
-<meta property="og:description" content="Anh/chị duyệt kịch bản khoảng 5 phút mỗi tuần. Phần viết, dựng và lồng giọng để bên Nguyên lo.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&amp;family=Lora:wght@400;700&amp;display=swap">
-<style>
-  :root {
-    --navy: #0F172A;
-    --teal: #0D9488;
-    --teal-dark: #0F766E;
-    --teal-soft: #E6F5F3;
-    --text: #334155;
-    --line: #DCE3EC;
-    --bg-soft: #F6F8FB;
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    font-family: "Be Vietnam Pro", Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    color: var(--text);
-    background: #fff;
-  }
-  h1, h2, h3, p, ol, ul { margin: 0; }
-  h1, h2, h3 { color: var(--navy); line-height: 1.22; text-wrap: balance; }
-  h1 { font-size: clamp(2.05rem, 5.4vw, 3.4rem); font-weight: 800; letter-spacing: -.02em; }
-  h2 { font-size: clamp(1.6rem, 3.6vw, 2.25rem); font-weight: 800; letter-spacing: -.015em; }
-  h3 { font-size: 1.2rem; font-weight: 700; }
-  a { color: var(--teal-dark); }
-  a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
-  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
-  section { padding: clamp(3.25rem, 8vw, 5.5rem) 0; }
-  .soft { background: var(--bg-soft); }
-  .lead { margin-top: .85rem; max-width: 40rem; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trần Nguyên Production — Xưởng Sản Xuất Video Ngắn &amp; Dài Trọn Gói</title>
+  <meta name="description" content="Trần Nguyên Production (@trannguyenproduction) — Sản xuất video ngắn 9:16, video dài 16:9 và video Recap/YEP trọn gói cho doanh nghiệp và chuyên gia. Bạn chỉ mất 5 phút duyệt kịch bản mỗi tuần." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #09090B;
+      --bg-surface: #111115;
+      --bg-card: #16161C;
+      --bg-card-hover: #1D1D25;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(245, 158, 11, 0.45);
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #F59E0B;
+      --accent-light: #FCD34D;
+      --accent-dark: #D97706;
+      --accent-glow: rgba(245, 158, 11, 0.14);
+      --warm-red: #EA580C;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.55);
+      --max-w: 1140px;
+    }
 
-  .btn {
-    display: inline-block;
-    padding: .8rem 1.5rem;
-    border: 2px solid var(--teal);
-    border-radius: 10px;
-    background: var(--teal);
-    color: #fff;
-    font-size: 1.18rem;
-    font-weight: 700;
-    line-height: 1.35;
-    text-align: center;
-    text-decoration: none;
-    transition: background-color .15s, border-color .15s;
-  }
-  .btn:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
-  .btn.ghost { background: transparent; border-color: #B8C4D3; color: var(--navy); }
-  .btn.ghost:hover { border-color: var(--navy); }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* Đầu trang */
-  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; }
-  .brand { font-weight: 800; font-size: 1.12rem; color: var(--navy); text-decoration: none; }
-  nav { display: flex; gap: 1.6rem; }
-  nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: 1rem; }
-  nav a:hover { color: var(--teal-dark); }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
 
-  /* 1. Hero */
-  .hero { padding-top: clamp(2rem, 5vw, 3.75rem); }
-  .hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3.5rem; align-items: center; }
-  .hero .lead { font-size: 1.16rem; margin-top: 1.25rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .85rem; margin-top: 2rem; }
-  .demo { background: var(--navy); border-radius: 22px; padding: 1.5rem; color: #CBD5E1; font-size: .98rem; }
-  .demo-title { color: #fff; font-weight: 700; }
-  .bubble { background: #1E293B; border-radius: 14px; padding: .9rem 1.05rem; margin-top: .9rem; }
-  .bubble b { color: #fff; }
-  .bubble.me { background: var(--teal-dark); color: #fff; width: fit-content; margin-left: auto; font-weight: 700; }
-  .demo-note { margin-top: 1rem; font-size: .875rem; color: #94A3B8; }
+    body {
+      line-height: 1.65;
+      background:
+        radial-gradient(850px 480px at 15% -5%, rgba(245, 158, 11, 0.13), transparent 60%),
+        radial-gradient(650px 420px at 88% 8%, rgba(234, 88, 12, 0.08), transparent 60%),
+        var(--bg-base);
+      overflow-x: hidden;
+    }
 
-  /* 2. Video mẫu */
-  .videos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.35rem; margin-top: 2.4rem; }
-  .videos h3 { margin-top: 1rem; font-size: 1.08rem; }
-  .videos p { font-size: .97rem; }
-  .frame {
-    position: relative;
-    display: block;
-    aspect-ratio: 9 / 16;
-    overflow: hidden;
-    border-radius: 16px;
-    border: 1px solid var(--line);
-    container-type: inline-size;
-    text-decoration: none;
-  }
-  .frame iframe, .frame video { width: 100%; height: 100%; border: 0; object-fit: cover; display: block; }
-  .frame::after {
-    content: "Xem video";
-    position: absolute;
-    left: 50%;
-    bottom: 6%;
-    transform: translateX(-50%);
-    padding: .35rem 1rem;
-    border-radius: 99px;
-    background: #fff;
-    color: var(--navy);
-    font-size: .92rem;
-    font-weight: 700;
-    white-space: nowrap;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, .22);
-  }
-  div.frame::after { content: none; }
-  /* Ô chưa thay link thì tự báo "Sắp có video" và không bấm được. */
-  .frame[href^="LINK_VIDEO_"] { pointer-events: none; }
-  .frame[href^="LINK_VIDEO_"]::after { content: "Sắp có video"; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  .poster { position: absolute; inset: 0; padding: 11cqw 9cqw; font-weight: 800; line-height: 1.12; }
-  .kinetic { background: var(--navy); color: #fff; font-size: 19cqw; letter-spacing: -.03em; }
-  .kinetic span { display: block; }
-  .kinetic .small { font-size: 10cqw; color: #94A3B8; letter-spacing: 0; margin-bottom: 4cqw; }
-  .kinetic .hit { background: #14B8A6; color: var(--navy); width: fit-content; padding: 1cqw 4cqw 2cqw; margin: 3cqw 0; transform: rotate(-3deg); }
-  .broll { background: #CDEBE7; color: var(--navy); }
-  .broll svg { position: absolute; left: 22%; top: 7%; width: 56%; }
-  .broll .caption { position: absolute; left: 9cqw; right: 9cqw; bottom: 20%; background: #fff; border-radius: 3cqw; padding: 5cqw; font-size: 9.5cqw; text-align: center; line-height: 1.25; }
-  .paper { background: #F3EDE0; color: #1C1917; font-family: Lora, "Times New Roman", serif; font-size: 15.5cqw; }
-  .paper .kicker { font-size: 6.6cqw; font-weight: 400; border-bottom: 1px solid #1C1917; padding-bottom: 3cqw; margin-bottom: 6cqw; }
-  .paper mark { background: linear-gradient(transparent 58%, #F6CF5B 58%); color: inherit; }
-  .paper .clip { background: #fff; margin-top: 9cqw; padding: 5cqw; font-size: 7.4cqw; font-weight: 400; line-height: 1.4; transform: rotate(2deg); box-shadow: 0 2px 8px rgba(28, 25, 23, .18); }
-  .dna { background: #fff; color: var(--navy); font-size: 12cqw; }
-  .dna .label { margin-top: 10cqw; font-size: 7.4cqw; font-weight: 700; color: var(--text); }
-  .dna svg { display: block; width: 100%; margin-top: 3cqw; }
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-  /* 3. Quy trình */
-  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.4rem; counter-reset: step; }
-  .steps li { counter-increment: step; border-top: 3px solid var(--navy); padding-top: 1.15rem; }
-  .steps li::before { content: counter(step); display: block; font-size: 2.1rem; font-weight: 800; line-height: 1; color: var(--teal); margin-bottom: .7rem; }
-  .steps p { margin-top: .45rem; }
-  .time { display: inline-block; margin-top: .8rem; font-weight: 700; color: var(--teal-dark); }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-  /* 4. Bảng giá */
-  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.35rem; margin-top: 2.9rem; }
-  .plan { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.8rem 1.6rem; }
-  .plan.popular { border: 2px solid var(--teal); }
-  .tag { position: absolute; top: -1rem; left: 1.5rem; background: var(--navy); color: #fff; font-size: .92rem; font-weight: 700; padding: .22rem .9rem; border-radius: 99px; }
-  .price { margin-top: .7rem; font-size: 2.1rem; font-weight: 800; color: var(--navy); line-height: 1.2; }
-  .price small { display: block; font-size: 1rem; font-weight: 500; color: var(--text); }
-  .plan ul, .common ul { padding-left: 1.15rem; }
-  .plan ul { margin: 1.15rem 0 1.6rem; }
-  .plan li + li { margin-top: .5rem; }
-  li::marker { color: var(--teal); }
-  .plan .btn { margin-top: auto; }
-  .common { margin-top: 1.9rem; }
-  .common ul { margin-top: .6rem; display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 2.5rem; }
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9, 9, 11, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
 
-  /* 5. Nguyên tắc và chân trang */
-  .rules { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem 3rem; margin-top: 2.2rem; }
-  .rules li { border-left: 3px solid var(--teal); padding-left: 1.2rem; }
-  .rules p { margin-top: .3rem; }
-  footer { background: var(--navy); color: #CBD5E1; padding: clamp(3.25rem, 8vw, 5rem) 0 2.5rem; }
-  footer h2 { color: #fff; }
-  footer .btn.ghost { color: #fff; border-color: #64748B; }
-  footer .btn.ghost:hover { border-color: #fff; }
-  .copy { margin-top: 3.2rem; padding-top: 1.4rem; border-top: 1px solid #1E293B; font-size: .95rem; color: #94A3B8; }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 20px;
+    }
 
-  @media (max-width: 900px) {
-    .hero .wrap { grid-template-columns: 1fr; gap: 2.5rem; }
-    .videos { grid-template-columns: 1fr 1fr; }
-    .plans { grid-template-columns: 1fr; gap: 1.9rem; }
-    .steps { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 640px) {
-    nav { display: none; }
-    .rules, .common ul { grid-template-columns: 1fr; }
-    .videos { gap: 1.5rem .9rem; }
-    .actions .btn { width: 100%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .btn { transition: none; }
-  }
-</style>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FBBF24 0%, var(--accent-dark) 100%);
+      display: grid;
+      place-items: center;
+      color: #18181B;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.28);
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #FBBF24 0%, var(--accent) 100%);
+      color: #18181B;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.22);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 32px rgba(245, 158, 11, 0.34);
+    }
+
+    .btn-amber {
+      background: #FAFAFA;
+      color: #09090B;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-amber:hover {
+      background: #F4F4F5;
+    }
+
+    .btn-outline {
+      background: rgba(24, 24, 27, 0.7);
+      border-color: var(--border);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: var(--accent-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      margin-bottom: 20px;
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.24);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.95rem, 3.2vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      text-wrap: balance;
+    }
+
+    .hero h1 .line {
+      display: block;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(90deg, #FDE68A 0%, #F59E0B 58%, #EA580C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      max-width: 560px;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-sublink {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      transition: color 0.18s ease;
+    }
+
+    .hero-sublink:hover {
+      color: var(--accent-light);
+    }
+
+    /* Hero Right Studio Panel */
+    .hero-panel {
+      background:
+        radial-gradient(360px 200px at 100% 0%, rgba(245, 158, 11, 0.14), transparent 70%),
+        linear-gradient(180deg, #17171E 0%, #101015 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.6);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .panel-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4ADE80;
+      background: rgba(74, 222, 128, 0.10);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .panel-status::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ADE80;
+    }
+
+    .panel-steps {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(9, 9, 11, 0.58);
+      border: 1px solid var(--border);
+    }
+
+    .panel-idx {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-light);
+      background: var(--accent-glow);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 7px;
+      padding: 3px 7px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .panel-row strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .panel-row span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .panel-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      font-size: 0.82rem;
+    }
+
+    .panel-foot strong {
+      color: var(--accent-light);
+      display: block;
+    }
+
+    .panel-foot a {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      font-size: 0.8rem;
+    }
+
+    .panel-foot a:hover {
+      color: var(--accent-light);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-card {
+      background: rgba(22, 22, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .metric-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Headers */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 42px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* YEP / Recap Highlight Banner */
+    .yep-section {
+      padding: 20px 0 64px;
+    }
+
+    .yep-banner {
+      background:
+        radial-gradient(620px 280px at 90% 10%, rgba(245, 158, 11, 0.18), transparent 65%),
+        linear-gradient(135deg, #18181F 0%, #101014 100%);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .yep-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .yep-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      color: var(--accent-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .yep-title {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .yep-sub {
+      color: var(--text-secondary);
+      max-width: 640px;
+      font-size: 0.95rem;
+    }
+
+    .yep-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .yep-card {
+      background: rgba(9, 9, 11, 0.68);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .yep-card.featured {
+      border-color: rgba(245, 158, 11, 0.48);
+      background: rgba(245, 158, 11, 0.06);
+    }
+
+    .yep-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .yep-code {
+      font-size: 0.8rem;
+      color: var(--accent-light);
+      font-weight: 600;
+    }
+
+    .yep-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .yep-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .yep-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .yep-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Portfolio / 4 Video Styles */
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .style-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .style-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+    }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 9 / 14;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.14), transparent 65%),
+        linear-gradient(180deg, #16161D 0%, #09090B 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .video-frame video,
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+
+    .play-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-size: 1.1rem;
+    }
+
+    .frame-ratio {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 0.72rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(9, 9, 11, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .frame-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      max-width: 190px;
+    }
+
+    .style-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .style-industry {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .style-name {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .style-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Process 3 Steps */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      position: relative;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(245, 158, 11, 0.34);
+      color: var(--accent-light);
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .step-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .pricing-grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      position: relative;
+    }
+
+    .price-card.popular {
+      border-color: var(--border-strong);
+      background:
+        radial-gradient(420px 200px at 50% 0%, rgba(245, 158, 11, 0.14), transparent 70%),
+        var(--bg-card);
+      box-shadow: 0 18px 40px rgba(245, 158, 11, 0.08);
+    }
+
+    .popular-pill {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #18181B;
+    }
+
+    .price-tier {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .price-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .price-amount {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .price-amount span {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .price-spec {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(9, 9, 11, 0.65);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #F4F4F5;
+    }
+
+    .price-features {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .price-features li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .price-features li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .included-bar {
+      background: rgba(22, 22, 28, 0.8);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .included-bar strong {
+      color: var(--text-primary);
+    }
+
+    /* Rules */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .rule-card {
+      background: rgba(22, 22, 28, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .rule-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rule-index {
+      color: var(--accent);
+      font-size: 0.85rem;
+    }
+
+    .rule-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+
+    /* Compact Embedded Form */
+    .form-section {
+      padding-top: 24px;
+    }
+
+    .form-shell {
+      background:
+        radial-gradient(650px 320px at 85% 0%, rgba(245, 158, 11, 0.14), transparent 70%),
+        linear-gradient(180deg, #18181F 0%, #0E0E13 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 44px 36px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 36px;
+      align-items: start;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-intro h2 {
+      font-size: clamp(1.55rem, 2.7vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+
+    .form-intro p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+
+    .form-bullets {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .form-bullets li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .form-bullets li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .quick-form {
+      background: rgba(9, 9, 11, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #E4E4E7;
+    }
+
+    .field label .req {
+      color: var(--accent);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: #14141A;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .check-agree {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .check-agree input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .form-result {
+      display: none;
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      gap: 12px;
+    }
+
+    .form-result.show {
+      display: grid;
+    }
+
+    .form-result-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-light);
+    }
+
+    .form-preview {
+      background: #09090B;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: #E4E4E7;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Final CTA */
+    .cta-box {
+      background:
+        radial-gradient(650px 300px at 50% 0%, rgba(245, 158, 11, 0.16), transparent 70%),
+        linear-gradient(180deg, #18181F 0%, #0D0D11 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 52px 36px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .cta-box p {
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto 28px;
+      font-size: 0.98rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .styles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pricing-grid,
+      .pricing-grid-bottom,
+      .process-grid,
+      .form-shell {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        padding: 56px 0 44px;
+      }
+      .yep-banner {
+        padding: 24px 20px;
+      }
+      .yep-grid,
+      .rules-grid,
+      .styles-grid {
+        grid-template-columns: 1fr;
+      }
+      .cta-box,
+      .form-shell {
+        padding: 28px 18px;
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-actions .btn-outline {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#dau-trang">Trần Nguyên Production</a>
-    <nav aria-label="Mục chính">
-      <a href="#video-mau">Video mẫu</a>
-      <a href="#quy-trinh">Quy trình</a>
-      <a href="#goi-dich-vu">Gói dịch vụ</a>
-    </nav>
-  </div>
-</header>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark mono">TN</div>
+        <div class="brand-text">
+          Trần Nguyên
+          <span>Production</span>
+        </div>
+      </a>
 
-<main id="dau-trang">
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#yep">Gói YEP / Recap</a>
+        <a href="#phong-cach">Phong cách</a>
+        <a href="#quy-trinh">Quy trình</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#nguyen-tac">Nguyên tắc</a>
+      </nav>
 
-  <!-- 1. HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <div>
-        <h1>Kênh có video đều, anh/chị chỉ mất 5 phút mỗi tuần</h1>
-        <p class="lead">Bên Nguyên làm cả video ngắn (9:16) và video dài (16:9): viết kịch bản, dựng hình và lồng giọng từ bản thu của chính anh/chị. Việc của anh/chị là đọc kịch bản và nhắn "OK".</p>
-        <div class="actions">
-          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfrftKGLY9D8jUvNUdRxN0iTUoagXOh4t-o2blswfC65kPhsQ/viewform">Đăng ký làm thử 01 video mẫu</a>
-          <a class="btn ghost" href="#video-mau">Xem 4 phong cách</a>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="https://zaloapp.com/qr/p/fxbswrg9bwct?src=qr" target="_blank" rel="noopener">Zalo 1-1</a>
+        <a class="btn btn-primary btn-sm" href="#dang-ky">Gửi yêu cầu</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow">
+              <span class="dot-pulse"></span>
+              <span>@trannguyenproduction • Xưởng Video 9:16 &amp; 16:9 Trọn Gói</span>
+            </div>
+
+            <h1>
+              <span class="line">Video đều đặn mỗi tuần.</span>
+              <span class="line">Chỉ <span class="accent">5 phút duyệt kịch bản</span>.</span>
+            </h1>
+
+            <p class="hero-sub">
+              Sản xuất trọn gói video ngắn (TikTok, Reels, Shorts) và video dài YouTube theo đúng giọng đọc, màu sắc thương hiệu của doanh nghiệp. Không tốn thời gian quay dựng rườm rà — nhận đủ video, ảnh bìa và nội dung chuẩn đăng trên Google Drive riêng.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#dang-ky" data-pick="Cần tư vấn chọn gói / làm thử 01 mẫu trước">
+                Đăng ký tư vấn &amp; làm mẫu
+              </a>
+              <a class="btn btn-outline" href="https://zaloapp.com/qr/p/fxbswrg9bwct?src=qr" target="_blank" rel="noopener">
+                Trao đổi trực tiếp qua Zalo
+              </a>
+            </div>
+
+            <a class="hero-sublink" href="https://zalo.me/g/lrg1ukwspgpih8r7jhku" target="_blank" rel="noopener">
+              <span>→ Tham gia nhóm Zalo xem các mẫu video mới nhất</span>
+            </a>
+          </div>
+
+          <aside class="hero-panel" aria-label="Tóm tắt quy trình bàn giao">
+            <div class="panel-head">
+              <span class="panel-title mono">QUY TRÌNH BÀN GIAO</span>
+              <span class="panel-status">Đang nhận đơn</span>
+            </div>
+
+            <div class="panel-steps">
+              <div class="panel-row">
+                <span class="panel-idx mono">01</span>
+                <div>
+                  <strong>Kịch bản &amp; giọng đọc riêng</strong>
+                  <span>Viết theo ngành hàng, duyệt OK nhanh trên Sheet</span>
+                </div>
+              </div>
+              <div class="panel-row">
+                <span class="panel-idx mono">02</span>
+                <div>
+                  <strong>Dựng 9:16 &amp; 16:9 đồng bộ thương hiệu</strong>
+                  <span>Đồ họa chuyển động, phụ đề chuẩn dấu &amp; nhạc sạch</span>
+                </div>
+              </div>
+              <div class="panel-row">
+                <span class="panel-idx mono">03</span>
+                <div>
+                  <strong>Bàn giao trọn bộ trên Google Drive</strong>
+                  <span>File MP4 Full HD, ảnh bìa &amp; tiêu đề chuẩn SEO</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-foot">
+              <div>
+                <strong class="mono">MỞ SLOT RECAP / YEP CUỐI NĂM</strong>
+                <span style="color:var(--text-secondary);">Chỉ dựng 2,5tr • Trọn gói 3,5tr</span>
+              </div>
+              <a href="#yep">Xem gói →</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-card">
+            <div class="metric-value mono">9:16 &amp; 16:9</div>
+            <div class="metric-label">Phủ trọn TikTok, Reels, Shorts và YouTube</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value mono">~5 phút/tuần</div>
+            <div class="metric-label">Thời gian duyệt kịch bản trên Google Sheet</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value mono">Giọng riêng</div>
+            <div class="metric-label">Thiết lập giọng đọc &amp; từ điển chuyên ngành</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value mono">Drive riêng</div>
+            <div class="metric-label">Bàn giao MP4 nét, ảnh bìa &amp; mô tả SEO</div>
+          </div>
         </div>
       </div>
-      <div class="demo">
-        <p class="demo-title">Một lần duyệt trông như thế này</p>
-        <div class="bubble"><b>Kịch bản video số 3</b><br>"Niềng răng ở tuổi 35 có muộn không? Có ba điều nên hỏi bác sĩ trước khi quyết định..."</div>
-        <div class="bubble">Nguyên gửi kịch bản video số 3. Anh/chị xem qua, ổn thì nhắn OK, cần chỉnh thì ghi chú lại để bên Nguyên xử lý.</div>
-        <div class="bubble me">OK Nguyên</div>
-        <p class="demo-note">Hội thoại minh họa.</p>
+    </section>
+
+    <!-- YEP / Recap Highlight -->
+    <section id="yep" class="yep-section">
+      <div class="container">
+        <div class="yep-banner">
+          <div class="yep-top">
+            <div>
+              <div class="yep-badge mono">MỞ NHẬN ĐƠN LẺ • RECAP / YEP CUỐI NĂM</div>
+              <h2 class="yep-title">Gói Video Tổng Kết Năm &amp; Tiệc Tất Niên (YEP)</h2>
+              <p class="yep-sub">
+                Dành cho doanh nghiệp, đội nhóm cần dựng gọn video nhìn lại hành trình năm cũ, vinh danh thành tựu hoặc chiếu khai mạc sự kiện. Rõ phạm vi, chốt tiến độ trước khi làm.
+              </p>
+            </div>
+            <a class="btn btn-amber" href="https://zaloapp.com/qr/p/fxbswrg9bwct?src=qr" target="_blank" rel="noopener">
+              Chốt tiến độ qua Zalo
+            </a>
+          </div>
+
+          <div class="yep-grid">
+            <div class="yep-card">
+              <div>
+                <div class="yep-card-head">
+                  <span class="yep-code mono">GÓI G1 • CHỈ DỰNG</span>
+                  <div class="yep-price">2.500.000đ</div>
+                </div>
+                <p style="font-size:0.88rem;color:var(--text-secondary);margin-top:8px;">
+                  Phù hợp khi bên bạn đã có sẵn kịch bản và kho ảnh/clip sự kiện.
+                </p>
+              </div>
+              <ul class="yep-list">
+                <li>Dựng hoàn chỉnh từ ảnh, clip và logo doanh nghiệp cung cấp</li>
+                <li>Cân nhịp nhạc nền, phụ đề sắc nét và màu nhận diện thương hiệu</li>
+                <li>Bàn giao file MP4 Full HD kèm ảnh bìa trên Google Drive riêng</li>
+              </ul>
+            </div>
+
+            <div class="yep-card featured">
+              <div>
+                <div class="yep-card-head">
+                  <span class="yep-code mono">GÓI G2 • TRỌN GÓI RECAP</span>
+                  <div class="yep-price">3.500.000đ</div>
+                </div>
+                <p style="font-size:0.88rem;color:var(--text-secondary);margin-top:8px;">
+                  Phù hợp khi bạn mới có ý tưởng và tư liệu thô, cần bên Nguyên xử lý từ A–Z.
+                </p>
+              </div>
+              <ul class="yep-list">
+                <li>Viết trọn bộ kịch bản tổng kết năm và gửi duyệt trước khi dựng</li>
+                <li>Xử lý giọng đọc truyền cảm, nhạc nền bản quyền sạch và đồ họa điểm nhấn</li>
+                <li>Bàn giao đầy đủ video hoàn chỉnh, ảnh bìa và nội dung đăng bài</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Video Styles Showcase -->
+    <section id="phong-cach">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag mono">01 / Phong cách sản xuất</span>
+          <h2 class="section-title">4 định dạng video tùy biến theo từng ngành hàng</h2>
+          <p class="section-desc">
+            Mỗi ngành có nhịp kể chuyện và tệp khách hàng khác nhau. Bên Nguyên chọn đúng cấu trúc hình ảnh, phụ đề và nhịp dựng để người xem dừng lại xem hết nội dung.
+          </p>
+        </div>
+
+        <!--
+          HƯỚNG DẪN GẮN 4 CLIP MẪU SAU NÀY:
+          Thay nội dung bên trong mỗi thẻ <div class="video-frame"> bằng:
+          <video controls playsinline preload="metadata" poster="thumb-1.jpg" src="clip-1.mp4"></video>
+          (hoặc thẻ <iframe> YouTube Shorts / Google Drive preview).
+        -->
+        <div class="styles-grid">
+          <article class="style-card">
+            <div class="video-frame">
+              <span class="frame-ratio mono">9:16</span>
+              <div class="play-badge" aria-hidden="true">▶</div>
+              <div class="frame-note">Mẫu Kinetic Short đang được cập nhật</div>
+            </div>
+            <div class="style-body">
+              <span class="style-industry">Bất động sản • Dự án</span>
+              <h3 class="style-name">Kinetic Short</h3>
+              <p class="style-desc">Nhịp cắt nhanh, nhấn mạnh con số và thông tin đắt giá ngay 3 giây đầu để giữ chân người lướt.</p>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="video-frame">
+              <span class="frame-ratio mono">9:16</span>
+              <div class="play-badge" aria-hidden="true">▶</div>
+              <div class="frame-note">Mẫu B-roll Motion đang được cập nhật</div>
+            </div>
+            <div class="style-body">
+              <span class="style-industry">Nha khoa • Spa • Thẩm mỹ</span>
+              <h3 class="style-name">B-roll Motion</h3>
+              <p class="style-desc">Hình ảnh sạch, sáng, kết hợp đồ họa chuyển động tinh gọn giúp nâng độ tin cậy cho thương hiệu dịch vụ.</p>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="video-frame">
+              <span class="frame-ratio mono">9:16 / 16:9</span>
+              <div class="play-badge" aria-hidden="true">▶</div>
+              <div class="frame-note">Mẫu Editorial Paper đang được cập nhật</div>
+            </div>
+            <div class="style-body">
+              <span class="style-industry">Tài chính • Bảo hiểm • B2B</span>
+              <h3 class="style-name">Editorial Paper</h3>
+              <p class="style-desc">Phong cách báo chí phân tích, trích dẫn sắc nét và thẻ dữ liệu trực quan cho nội dung chuyên sâu.</p>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="video-frame">
+              <span class="frame-ratio mono">9:16 / 16:9</span>
+              <div class="play-badge" aria-hidden="true">▶</div>
+              <div class="frame-note">Mẫu Adaptive DNA đang được cập nhật</div>
+            </div>
+            <div class="style-body">
+              <span class="style-industry">Chuyên gia • Đào tạo</span>
+              <h3 class="style-name">Adaptive DNA</h3>
+              <p class="style-desc">Thiết kế nhận diện riêng theo thương hiệu cá nhân, hỗ trợ ghép Host nhân vật và hệ thống phụ đề đồng bộ.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="quy-trinh">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag mono">02 / Quy trình vận hành</span>
+          <h2 class="section-title">3 bước gọn nhẹ, không tốn thời gian trao đổi vụn vặt</h2>
+          <p class="section-desc">
+            Mọi khâu từ tiếp nhận yêu cầu, duyệt kịch bản tới bàn giao thành phẩm đều đi qua một luồng rõ ràng trên Google Sheet và Google Drive riêng của từng khách hàng.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="step-card">
+            <div class="step-num mono">01</div>
+            <h3>Gửi hồ sơ &amp; mẫu giọng (1 lần)</h3>
+            <p>Điền phiếu thông tin ngắn, gửi logo, màu thương hiệu và đoạn ghi âm ngắn để bên Nguyên thiết lập giọng đọc cùng từ điển chuyên ngành riêng.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num mono">02</div>
+            <h3>Duyệt kịch bản hàng tuần (~5 phút)</h3>
+            <p>Bên Nguyên nghiên cứu chủ đề theo ngành và lên sẵn kịch bản trên Google Sheet. Bạn chỉ cần đọc lướt, góp ý hoặc chọn <strong>OK</strong> để xưởng bắt đầu sản xuất.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num mono">03</div>
+            <h3>Nhận bộ thành phẩm trên Drive</h3>
+            <p>Video hoàn chỉnh (kèm ảnh bìa, tiêu đề và mô tả chuẩn SEO) được bàn giao vào thư mục Google Drive riêng để đội ngũ của bạn chủ động đăng tải.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="bang-gia">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag mono">03 / Bảng giá niêm yết</span>
+          <h2 class="section-title">Minh bạch quy cách, linh hoạt theo tốc độ phát triển kênh</h2>
+          <p class="section-desc">
+            Chọn gói làm quen để kiểm chứng chất lượng thực tế trước, hoặc triển khai đều tay hàng tháng kèm Radar theo dõi xu hướng đối thủ trong ngành.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <div class="price-tier mono">DÙNG THỬ 30 NGÀY</div>
+              <h3 class="price-title">Gói Làm Quen</h3>
+              <div class="price-amount">4.000.000đ <span>/ gói</span></div>
+              <div class="price-spec">10 clip dọc 9:16</div>
+              <ul class="price-features" style="margin-top:18px;">
+                <li>Thiết lập giọng đọc &amp; nhận diện màu thương hiệu</li>
+                <li>Kịch bản viết riêng, duyệt trước khi dựng</li>
+                <li>Bàn giao đủ video, ảnh bìa &amp; nội dung đăng</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="#dang-ky" data-pick="Gói Làm Quen — 10 clip dọc 9:16 (4.000.000đ)">Chọn Gói Làm Quen</a>
+          </div>
+
+          <div class="price-card popular">
+            <span class="popular-pill">Phổ biến</span>
+            <div>
+              <div class="price-tier mono">XÂY KÊNH ĐỀU ĐẶN</div>
+              <h3 class="price-title">Gói Đều Tay — Dọc</h3>
+              <div class="price-amount">8.000.000đ <span>/ tháng</span></div>
+              <div class="price-spec">20 clip dọc 9:16 + Radar ngành tuần</div>
+              <ul class="price-features" style="margin-top:18px;">
+                <li>Quét xu hướng &amp; ý tưởng chủ đề trong ngành mỗi tuần</li>
+                <li>Clone giọng riêng + từ điển phát âm chuyên ngành</li>
+                <li>Đảm bảo tần suất đăng đều trên TikTok, Reels, Shorts</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="#dang-ky" data-pick="Gói Đều Tay Dọc — 20 clip 9:16/tháng (8.000.000đ)">Chọn Gói Đều Tay Dọc</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <div class="price-tier mono">ĐA NỀN TẢNG NGẮN + DÀI</div>
+              <h3 class="price-title">Gói Đều Tay — Kết Hợp</h3>
+              <div class="price-amount">10.000.000đ <span>/ tháng</span></div>
+              <div class="price-spec">14 clip dọc 9:16 + 3 video dài 16:9</div>
+              <ul class="price-features" style="margin-top:18px;">
+                <li>Kèm Radar quét chủ đề ngành hàng tuần</li>
+                <li>Kết hợp phủ sóng video ngắn &amp; xây chiều sâu YouTube</li>
+                <li>Bàn giao đầy đủ ảnh bìa 9:16 &amp; 16:9 chuẩn SEO</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="#dang-ky" data-pick="Gói Đều Tay Kết Hợp — 14 dọc + 3 dài 16:9/tháng (10.000.000đ)">Chọn Gói Kết Hợp</a>
+          </div>
+        </div>
+
+        <div class="pricing-grid-bottom">
+          <div class="price-card">
+            <div>
+              <div class="price-tier mono">NHẬN DIỆN ĐỘC BẢN</div>
+              <h3 class="price-title">Gói VIP Adaptive — Dọc</h3>
+              <div class="price-amount">12.000.000đ <span>/ tháng</span></div>
+              <div class="price-spec">25 clip dọc Adaptive DNA + Radar ngành tuần</div>
+              <ul class="price-features" style="margin-top:18px;">
+                <li>Hệ thống đồ họa &amp; phụ đề thiết kế riêng theo DNA thương hiệu</li>
+                <li>Tần suất cao giúp kiểm thử nhanh góc nhìn kéo khách</li>
+                <li>Ưu tiên tiến độ xử lý &amp; đối soát báo cáo định kỳ</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="#dang-ky" data-pick="Gói VIP Adaptive Dọc — 25 clip/tháng (12.000.000đ)">Chọn VIP Adaptive Dọc</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <div class="price-tier mono">TRỌN GÓI THƯƠNG HIỆU CÁ NHÂN</div>
+              <h3 class="price-title">Gói VIP Adaptive + Host</h3>
+              <div class="price-amount">15.000.000đ <span>/ tháng</span></div>
+              <div class="price-spec">25 video Adaptive DNA kèm Host nhân vật + Radar tuần</div>
+              <ul class="price-features" style="margin-top:18px;">
+                <li>Tích hợp hình ảnh / clip Host nhân vật đồng nhất nhận diện</li>
+                <li>Phù hợp chủ doanh nghiệp, chuyên gia muốn phủ sóng mạnh</li>
+                <li>Trọn bộ kịch bản, giọng đọc, đồ họa, ảnh bìa &amp; SEO</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="#dang-ky" data-pick="Gói VIP Adaptive + Host — 25 video/tháng (15.000.000đ)">Chọn VIP Adaptive + Host</a>
+          </div>
+        </div>
+
+        <div class="included-bar">
+          <div>
+            <strong>Quyền lợi mặc định ở mọi gói tháng:</strong> Giọng đọc riêng + từ điển phát âm chuyên ngành • Kịch bản duyệt trước khi dựng • Phụ đề &amp; màu thương hiệu • Bàn giao trọn bộ <code>Video + Ảnh bìa + Tiêu đề &amp; Mô tả SEO</code> trên Drive riêng.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cooperation Rules -->
+    <section id="nguyen-tac">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag mono">04 / Nguyên tắc hợp tác</span>
+          <h2 class="section-title">Rõ ràng ngay từ đầu để hai bên làm việc hiệu quả</h2>
+          <p class="section-desc">
+            Trần Nguyên Production làm việc trên tinh thần đối tác ngang hàng: minh bạch phạm vi, tôn trọng thời gian và giữ đúng cam kết tiến độ.
+          </p>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-card">
+            <h3><span class="rule-index mono">01</span> Thanh toán cọc trước khi mở slot</h3>
+            <p>Cọc 50% trước khi triển khai (hoặc 100% đối với Gói Làm Quen 4 triệu). Xưởng chỉ tiến hành thiết lập giọng đọc và dựng video sau khi xác nhận cọc.</p>
+          </div>
+          <div class="rule-card">
+            <h3><span class="rule-index mono">02</span> Duyệt kịch bản OK trước khi sản xuất</h3>
+            <p>Mọi chỉnh sửa nội dung, góc nhìn hoặc thông điệp được thống nhất ở bước kịch bản trên Sheet. Video đã xuất theo kịch bản đã duyệt sẽ không viết lại miễn phí.</p>
+          </div>
+          <div class="rule-card">
+            <h3><span class="rule-index mono">03</span> Chỉnh sửa miễn phí 1 lần / video</h3>
+            <p>Mỗi video bao gồm 1 lượt tinh chỉnh miễn phí (chữ phụ đề, hình ảnh minh họa, nhạc nền hoặc phát âm từ chuyên ngành) để đảm bảo đúng ý trước khi phát hành.</p>
+          </div>
+          <div class="rule-card">
+            <h3><span class="rule-index mono">04</span> Bảo mật dữ liệu &amp; chủ động đăng tải</h3>
+            <p>Tư liệu khách hàng được lưu tách biệt hoàn toàn. Thành phẩm bàn giao trực tiếp qua thư mục Google Drive riêng — bên Nguyên không tự ý đăng lên kênh của bạn.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA / Compact Embedded Form -->
+    <section id="dang-ky" class="form-section">
+      <div class="container">
+        <div class="form-shell">
+          <div class="form-intro">
+            <span class="section-tag mono">ĐĂNG KÝ NHANH • 30 GIÂY</span>
+            <h2>Gửi yêu cầu sản xuất hoặc chốt tiến độ ngay tại đây</h2>
+            <p>
+              Không cần điền bảng hỏi dài dòng. Bạn chỉ cần để lại 4 thông tin cơ bản bên cạnh — hệ thống sẽ tự tạo sẵn tin nhắn chuẩn để bạn gửi thẳng qua Zalo cho Nguyên trong 1 chạm.
+            </p>
+            <ul class="form-bullets">
+              <li>Phản hồi trực tiếp về mốc giao file và quy cách gói phù hợp</li>
+              <li>Hỗ trợ nhận gấp kèo Recap / YEP cuối năm (G1 2,5tr • G2 3,5tr)</li>
+              <li>Bảo mật thông tin — không tự ý gọi làm phiền</li>
+            </ul>
+            <a class="btn btn-outline btn-sm" href="https://zaloapp.com/qr/p/fxbswrg9bwct?src=qr" target="_blank" rel="noopener">
+              Hoặc mở thẳng Zalo Trần Nguyên →
+            </a>
+          </div>
+
+          <form id="tnQuickForm" class="quick-form">
+            <div class="field-row">
+              <div class="field">
+                <label for="fName">Tên của bạn / Thương hiệu <span class="req">*</span></label>
+                <input id="fName" name="name" type="text" required placeholder="VD: Minh — Nha khoa An Tâm" />
+              </div>
+              <div class="field">
+                <label for="fZalo">Số Zalo liên hệ <span class="req">*</span></label>
+                <input id="fZalo" name="zalo" type="tel" required placeholder="VD: 09xx xxx xxx" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fPackage">Gói dịch vụ quan tâm <span class="req">*</span></label>
+              <select id="fPackage" name="package" required>
+                <option value="Gói YEP / Recap cuối năm — G1 Chỉ dựng (2.500.000đ)">Gói YEP / Recap cuối năm — G1 Chỉ dựng (2.500.000đ)</option>
+                <option value="Gói YEP / Recap cuối năm — G2 Trọn gói (3.500.000đ)">Gói YEP / Recap cuối năm — G2 Trọn gói (3.500.000đ)</option>
+                <option value="Gói Làm Quen — 10 clip dọc 9:16 (4.000.000đ)">Gói Làm Quen — 10 clip dọc 9:16 (4.000.000đ)</option>
+                <option value="Gói Đều Tay Dọc — 20 clip 9:16/tháng (8.000.000đ)">Gói Đều Tay Dọc — 20 clip 9:16/tháng (8.000.000đ)</option>
+                <option value="Gói Đều Tay Kết Hợp — 14 dọc + 3 dài 16:9/tháng (10.000.000đ)">Gói Đều Tay Kết Hợp — 14 dọc + 3 dài 16:9/tháng (10.000.000đ)</option>
+                <option value="Gói VIP Adaptive Dọc — 25 clip/tháng (12.000.000đ)">Gói VIP Adaptive Dọc — 25 clip/tháng (12.000.000đ)</option>
+                <option value="Gói VIP Adaptive + Host — 25 video/tháng (15.000.000đ)">Gói VIP Adaptive + Host — 25 video/tháng (15.000.000đ)</option>
+                <option value="Cần tư vấn chọn gói / làm thử 01 mẫu trước">Cần tư vấn chọn gói / làm thử 01 mẫu trước</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fNote">Ghi chú nhanh (không bắt buộc)</label>
+              <textarea id="fNote" name="note" placeholder="VD: Cần file trước ngày 15/01, đã có sẵn kho ảnh/clip sự kiện hoặc cần viết kịch bản..."></textarea>
+            </div>
+
+            <label class="check-agree">
+              <input id="fAgree" type="checkbox" required checked />
+              <span>Tôi đã nắm rõ nguyên tắc hợp tác (cọc 50% trước khi dựng, duyệt kịch bản trước khi xuất bản, sửa miễn phí 1 lần/video).</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">
+              Tạo yêu cầu &amp; Chuyển sang Zalo Trần Nguyên
+            </button>
+
+            <div id="formResult" class="form-result" aria-live="polite">
+              <div class="form-result-title" id="resultTitle">Đã sao chép nội dung yêu cầu — chỉ cần dán vào Zalo gửi Nguyên:</div>
+              <div class="form-preview mono" id="resultPreview"></div>
+              <div class="result-actions">
+                <a class="btn btn-primary btn-sm" href="https://zaloapp.com/qr/p/fxbswrg9bwct?src=qr" target="_blank" rel="noopener">
+                  Mở Zalo Trần Nguyên ngay →
+                </a>
+                <button type="button" id="btnCopyAgain" class="btn btn-outline btn-sm">
+                  Sao chép lại nội dung
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--text-primary);">Trần Nguyên Production</strong> (@trannguyenproduction) — Sản xuất video ngắn &amp; dài tự động cho doanh nghiệp.
+      </div>
+      <div class="footer-links">
+        <a href="#dang-ky">Đăng ký ngay</a>
+        <a href="https://zaloapp.com/qr/p/fxbswrg9bwct?src=qr" target="_blank" rel="noopener">Zalo 1-1</a>
+        <a href="https://zalo.me/g/lrg1ukwspgpih8r7jhku" target="_blank" rel="noopener">Nhóm Zalo Phễu</a>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <!-- 2. VIDEO MẪU -->
-  <!--
-    NHÚNG VIDEO: muốn phát ngay trong trang thì thay cả thẻ <a class="frame" ...>...</a> bằng:
-    <div class="frame"><iframe src="https://www.youtube.com/embed/MA_VIDEO" title="Video mẫu" loading="lazy" allowfullscreen></iframe></div>
-  -->
-  <section class="soft" id="video-mau">
-    <div class="wrap">
-      <h2>Bốn phong cách cho bốn nhóm ngành</h2>
-      <p class="lead">Mỗi ngành có một kiểu trình bày hợp với người xem của ngành đó. Anh/chị vẫn có thể chọn phong cách khác.</p>
-      <div class="videos">
 
-        <article>
-          <a class="frame" href="LINK_VIDEO_BDS" target="_blank" rel="noopener" aria-label="Video mẫu Bất động sản">
-            <span class="poster kinetic" aria-hidden="true"><span class="small">Xem nhà phố</span><span>Hỏi</span><span class="hit">3 câu</span><span>trước khi cọc</span></span>
-          </a>
-          <h3>Bất động sản</h3>
-          <p>Kinetic Short: chữ lớn, nhịp nhanh, bật theo từng ý.</p>
-        </article>
+  <script>
+    (function () {
+      // Tùy chọn: nếu sau này anh gắn Apps Script Web App để tự ghi vào Sheet, dán URL vào đây
+      var WEBHOOK_URL = "";
 
-        <article>
-          <a class="frame" href="LINK_VIDEO_NHAKHOA" target="_blank" rel="noopener" aria-label="Video mẫu Nha khoa và Spa">
-            <span class="poster broll" aria-hidden="true">
-              <svg viewBox="0 0 100 110"><path d="M50 22C39 12 14 12 12 38c-1 16 7 24 10 40 2 13 4 24 11 24 8 0 6-28 17-28s9 28 17 28c7 0 9-11 11-24 3-16 11-24 10-40C86 12 61 12 50 22Z" fill="#fff" stroke="#0F172A" stroke-width="3"/><path d="M26 34c2-7 8-9 14-8" fill="none" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/></svg>
-              <span class="caption">Niềng răng tuổi 35 có muộn?</span>
-            </span>
-          </a>
-          <h3>Nha khoa, Spa</h3>
-          <p>B-roll Motion: cảnh quay thật kết hợp đồ họa giải thích.</p>
-        </article>
+      var form = document.getElementById("tnQuickForm");
+      var pkgSelect = document.getElementById("fPackage");
+      var resultBox = document.getElementById("formResult");
+      var resultTitle = document.getElementById("resultTitle");
+      var resultPreview = document.getElementById("resultPreview");
+      var btnCopyAgain = document.getElementById("btnCopyAgain");
+      var lastSummary = "";
 
-        <article>
-          <a class="frame" href="LINK_VIDEO_TAICHINH" target="_blank" rel="noopener" aria-label="Video mẫu Tài chính và Kinh doanh">
-            <span class="poster paper" aria-hidden="true"><span class="kicker" style="display:block">Chuyện tiền bạc</span>Bán chạy mà vẫn <mark>hết tiền mặt</mark><span class="clip" style="display:block">Lãi nằm ở hàng tồn và công nợ.</span></span>
-          </a>
-          <h3>Tài chính, Kinh doanh</h3>
-          <p>Editorial Paper: chất liệu báo giấy, điềm tĩnh, dễ tin.</p>
-        </article>
+      // Tự động chọn đúng gói khi khách bấm nút ở Bảng giá / Hero
+      document.querySelectorAll("[data-pick]").forEach(function (el) {
+        el.addEventListener("click", function () {
+          var val = el.getAttribute("data-pick");
+          if (val && pkgSelect) {
+            pkgSelect.value = val;
+          }
+        });
+      });
 
-        <article>
-          <a class="frame" href="LINK_VIDEO_DAOTAO" target="_blank" rel="noopener" aria-label="Video mẫu Đào tạo và Chuyên gia">
-            <span class="poster dna" aria-hidden="true">Cùng nhịp, khác nội dung
-              <span class="label" style="display:block">Video anh/chị thích</span>
-              <svg viewBox="0 0 100 20"><g fill="#94A3B8"><rect width="12" height="20" rx="2"/><rect x="15" width="26" height="20" rx="2"/><rect x="44" width="9" height="20" rx="2"/><rect x="56" width="18" height="20" rx="2"/><rect x="77" width="23" height="20" rx="2"/></g></svg>
-              <span class="label" style="display:block">Video của anh/chị</span>
-              <svg viewBox="0 0 100 20"><g fill="#0D9488"><rect width="13" height="20" rx="2"/><rect x="16" width="25" height="20" rx="2"/><rect x="44" width="10" height="20" rx="2"/><rect x="57" width="17" height="20" rx="2"/><rect x="77" width="23" height="20" rx="2"/></g></svg>
-            </span>
-          </a>
-          <h3>Đào tạo, Chuyên gia</h3>
-          <p>Adaptive DNA: học nhịp dựng từ video anh/chị thích.</p>
-        </article>
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return false; });
+        }
+        return Promise.resolve(false);
+      }
 
-      </div>
-    </div>
-  </section>
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = document.getElementById("fName").value.trim();
+          var zalo = document.getElementById("fZalo").value.trim();
+          var pkg = pkgSelect.value;
+          var note = document.getElementById("fNote").value.trim() || "Trao đổi thêm qua Zalo";
 
-  <!-- 3. QUY TRÌNH -->
-  <section id="quy-trinh">
-    <div class="wrap">
-      <h2>Ba bước, phần việc của anh/chị rất ít</h2>
-      <ol class="steps">
-        <li>
-          <h3>Gửi hồ sơ</h3>
-          <p>Điền một biểu mẫu, kèm bản thu giọng 1-2 phút, vài ảnh chân dung và video anh/chị thích.</p>
-          <span class="time">Chỉ làm một lần</span>
-        </li>
-        <li>
-          <h3>Duyệt kịch bản</h3>
-          <p>Kịch bản được gửi để anh/chị đọc trên điện thoại. Ổn thì nhắn "OK", cần chỉnh thì ghi chú lại.</p>
-          <span class="time">Khoảng 5 phút mỗi tuần</span>
-        </li>
-        <li>
-          <h3>Nhận video</h3>
-          <p>Video hoàn chỉnh có giọng, phụ đề và màu thương hiệu nằm sẵn trong Google Drive của anh/chị.</p>
-          <span class="time">Tải về và đăng</span>
-        </li>
-      </ol>
-    </div>
-  </section>
+          lastSummary =
+            "[ĐĂNG KÝ TỪ WEB TRẦN NGUYÊN PRODUCTION]\n" +
+            "- Khách hàng: " + name + "\n" +
+            "- Số Zalo: " + zalo + "\n" +
+            "- Gói quan tâm: " + pkg + "\n" +
+            "- Ghi chú: " + note;
 
-  <!-- 4. GÓI DỊCH VỤ -->
-  <section class="soft" id="goi-dich-vu">
-    <div class="wrap">
-      <h2>Ba gói, giá ghi rõ</h2>
-      <p class="lead">Gói có khoảng giá sẽ được chốt một con số cụ thể trước khi anh/chị đặt cọc.</p>
-      <div class="plans">
+          resultPreview.textContent = lastSummary;
+          resultBox.classList.add("show");
 
-        <article class="plan">
-          <h3>Gói Làm Quen</h3>
-          <p class="price">4 triệu <small>gói 10 video (30 ngày)</small></p>
-          <ul>
-            <li>10 video dọc 9:16</li>
-            <li>Hợp để thử cách làm việc và xem phản hồi của người xem</li>
-          </ul>
-          <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfrftKGLY9D8jUvNUdRxN0iTUoagXOh4t-o2blswfC65kPhsQ/viewform">Gửi yêu cầu</a>
-        </article>
+          copyText(lastSummary).then(function (ok) {
+            resultTitle.textContent = ok
+              ? "Đã tự động sao chép nội dung — bấm mở Zalo bên dưới rồi dán gửi Nguyên:"
+              : "Nội dung đã tạo sẵn — bấm sao chép rồi gửi qua Zalo cho Nguyên:";
+          });
 
-        <article class="plan popular">
-          <span class="tag">Phổ biến</span>
-          <h3>Gói Đều Tay</h3>
-          <p class="price">8-10 triệu <small>mỗi tháng</small></p>
-          <ul>
-            <li>8 triệu: 20 video dọc 9:16</li>
-            <li>10 triệu: 14 video dọc 9:16 + 3 video dài 16:9</li>
-            <li>Hợp với thương hiệu cần xuất hiện đều đặn</li>
-            <li>Quét chủ đề hot từ kênh đối thủ mỗi tuần (Radar ngành)</li>
-          </ul>
-          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfrftKGLY9D8jUvNUdRxN0iTUoagXOh4t-o2blswfC65kPhsQ/viewform">Gửi yêu cầu</a>
-        </article>
+          if (WEBHOOK_URL) {
+            fetch(WEBHOOK_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name: name, zalo: zalo, package: pkg, note: note })
+            }).catch(function () {});
+          }
+        });
+      }
 
-        <article class="plan">
-          <h3>Gói VIP Adaptive DNA</h3>
-          <p class="price">12-15 triệu <small>mỗi tháng</small></p>
-          <ul>
-            <li>12 triệu: 25 video dọc Adaptive DNA</li>
-            <li>15 triệu: 25 video Adaptive DNA kèm Host nhân vật</li>
-            <li>Nhịp dựng riêng, học từ 2-3 video anh/chị chọn</li>
-            <li>Quét chủ đề hot từ kênh đối thủ mỗi tuần (Radar ngành)</li>
-          </ul>
-          <a class="btn ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSfrftKGLY9D8jUvNUdRxN0iTUoagXOh4t-o2blswfC65kPhsQ/viewform">Gửi yêu cầu</a>
-        </article>
-
-      </div>
-      <div class="common">
-        <h3>Gói nào cũng có</h3>
-        <ul>
-          <li>Kịch bản viết riêng, gửi duyệt trước khi dựng</li>
-          <li>Giọng đọc làm từ bản thu của anh/chị</li>
-          <li>Phụ đề và màu sắc theo thương hiệu</li>
-          <li>Một lần sửa miễn phí cho mỗi video</li>
-          <li>Bàn giao trọn bộ Video + Ảnh bìa + Tiêu đề &amp; Mô tả sẵn đăng trên Drive riêng</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. NGUYÊN TẮC -->
-  <section>
-    <div class="wrap">
-      <h2>Bốn nguyên tắc hợp tác</h2>
-      <ul class="rules">
-        <li><h3>Cọc trước, làm sau</h3><p>Cọc 50% hoặc thanh toán 100% trước khi bắt đầu sản xuất.</p></li>
-        <li><h3>Duyệt kịch bản rồi mới dựng</h3><p>Video chỉ được dựng khi anh/chị đã nhắn "OK" cho kịch bản.</p></li>
-        <li><h3>Sửa miễn phí tối đa 1 lần mỗi video</h3><p>Anh/chị gom hết góp ý vào một lần để bên Nguyên sửa trọn vẹn.</p></li>
-        <li><h3>Học phong cách, không sao chép</h3><p>Bên Nguyên chỉ học nhịp dựng của video mẫu, không lấy lại hình ảnh, lời thoại hay nhạc. Giọng đọc, ảnh và video chỉ giao qua Google Drive riêng của anh/chị, không tự ý đăng lên bất kỳ kênh nào khác.</p></li>
-      </ul>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <h2>Bắt đầu bằng một video thử</h2>
-    <p class="lead">Điền hồ sơ mất khoảng 5-10 phút. Còn câu hỏi thì anh/chị cứ nhắn Zalo trước.</p>
-    <div class="actions">
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfrftKGLY9D8jUvNUdRxN0iTUoagXOh4t-o2blswfC65kPhsQ/viewform">Đăng ký làm thử 01 video mẫu</a>
-      <a class="btn ghost" href="https://zaloapp.com/qr/p/fxbswrg9bwct?src=qr" target="_blank" rel="noopener">Nhắn Zalo</a>
-      <a class="btn ghost" href="https://zalo.me/g/lrg1ukwspgpih8r7jhku" target="_blank" rel="noopener">Vào nhóm Zalo xem mẫu</a>
-      <!-- TELEGRAM: muốn hiện nút này thì thay TELEGRAM_URL rồi xóa dấu chú thích ở hai đầu dòng dưới. -->
-      <!-- <a class="btn ghost" href="TELEGRAM_URL" target="_blank" rel="noopener">Nhắn Telegram</a> -->
-    </div>
-    <p class="copy">Trần Nguyên Production. Hình trong các khung video là minh họa phong cách.</p>
-  </div>
-</footer>
-
+      if (btnCopyAgain) {
+        btnCopyAgain.addEventListener("click", function () {
+          if (!lastSummary) return;
+          copyText(lastSummary).then(function (ok) {
+            btnCopyAgain.textContent = ok ? "Đã sao chép ✓" : "Sao chép lại nội dung";
+            setTimeout(function () {
+              btnCopyAgain.textContent = "Sao chép lại nội dung";
+            }, 2000);
+          });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
